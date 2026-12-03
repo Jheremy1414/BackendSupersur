@@ -1,0 +1,23 @@
+{
+  "name": "backend_supersury_sync",
+  "version": "1.0.0",
+  "description": "Worker dedicado para sincronización del ERP (IBM Informix) hacia Supabase",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "sync": "node sync.js",
+    "migrate": "node migrate_sqlite_to_supabase.js",
+    "ai:batch": "node -e \"require('./src/ai/nightlyGeminiBatch').runNightlyGeminiBatch(500)\"",
+    "ai:heuristics": "node -e \"require('./src/services/ProductNormalizer').ejecutarHeuristicaCompleta({ enviarNoDetectadosAGemini: false })\"",
+    "ai:priority": "node -e \"require('./src/ai/priorityNormalizationService').runPriorityNormalization({ maxTotal: 200 })\"",
+    "ai:nightly": "node -e \"(async () => { await require('./src/services/ProductNormalizer').ejecutarHeuristicaCompleta(); await require('./src/ai/priorityNormalizationService').runPriorityNormalization({ maxTotal: 500 }); })()\"",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "node-cron": "^3.0.3"
+  }
+}
